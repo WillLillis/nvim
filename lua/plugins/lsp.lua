@@ -178,6 +178,12 @@ return {
             root_markers = { 'grammar.tsg' },
         })
 
+        vim.lsp.config('nu_lsp', {
+            cmd = { 'nu', '--experimental-options=cell-path-types', '--lsp' },
+            filetypes = { 'nu' },
+            root_markers = { '.git' },
+        })
+
         vim.lsp.enable({
             'clangd',
             'lua_ls',
@@ -190,6 +196,7 @@ return {
             'asm_lsp',
             'ts_query_ls',
             'ts_grammar_ls',
+            'nu_lsp',
         })
     end,
 }
