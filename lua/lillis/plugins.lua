@@ -40,6 +40,7 @@ local manifest = {
     "web-devicons",
 
     "treesitter",
+    "tscorpus",
 
     "lsp",
     "lspsaga",
@@ -87,6 +88,10 @@ for _, name in ipairs(manifest) do
     end
     if m.dir then
         vim.opt.rtp:prepend(m.dir)
+        -- vim.pack builds help tags for the plugins it installs, but not for local ones.
+        if vim.fn.isdirectory(m.dir .. "/doc") == 1 then
+            vim.cmd.helptags(vim.fn.fnameescape(m.dir .. "/doc"))
+        end
     end
     if m.deps then
         for _, dep in ipairs(m.deps) do
